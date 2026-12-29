@@ -1,65 +1,584 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mar Perceval — Próximamente</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f7f6f2;
-      color: #161616;
-      font-family: Georgia, "Times New Roman", serif;
-      padding: 2rem;
-      text-align: center;
-    }
-    main {
-      max-width: 520px;
-    }
-    .eyebrow {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #666;
-      margin-bottom: 1.2rem;
-    }
-    h1 {
-      font-weight: 400;
-      font-size: clamp(2rem, 5vw, 3.1rem);
-      letter-spacing: 0.04em;
-      margin-bottom: 1rem;
-    }
-    p {
-      font-size: 1rem;
-      line-height: 1.65;
-      color: #3a3a3a;
-      margin-bottom: 2rem;
-    }
-    a {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      text-decoration: none;
-      color: #161616;
-      border-bottom: 1px solid #161616;
-      padding-bottom: 0.2rem;
-    }
-    a:hover {
-      opacity: 0.65;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Jesús de Perceval (1915–1985), fundador del indalianismo. Historia, catálogo, manuscritos y divulgación de un legado nacido en Almería y abierto al mundo.">
+<link rel="icon" href="data:,">
+<title>Jesús de Perceval · Indalianismo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Libre+Franklin:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f3ea; --paper2:#efe8d8; --ink:#17130d; --ink2:#4a4234;
+  --line:#17130d; --soft:#d8cfba; --accent:#a63d1f; --gold:#b8862b;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Libre Franklin",system-ui,sans-serif;
+  --hand:"Caveat",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  -webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--paper)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px}
+.brand{font-family:var(--serif);font-weight:600;font-size:1.25rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.brand em{font-style:italic;text-transform:none;letter-spacing:0;color:var(--accent)}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a{text-decoration:none;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  padding:10px 12px;min-height:36px;display:inline-flex;align-items:center}
+.navlinks a:hover{color:var(--accent)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:2px solid var(--line)}
+.hero .wrap{padding-top:clamp(36px,7vh,84px);padding-bottom:clamp(28px,5vh,56px);position:relative;z-index:2}
+.meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  border-bottom:1px solid var(--line);padding-bottom:14px}
+.meta .dot{color:var(--accent)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) 356px;gap:clamp(24px,4vw,56px);align-items:end}
+h1{font-family:var(--serif);font-weight:500;line-height:.86;margin:.12em 0 0;letter-spacing:-.01em}
+h1 .de{display:block;font-size:clamp(1.6rem,4.5vw,3.2rem);font-style:italic;font-weight:400;letter-spacing:.02em}
+h1 .name{display:block;font-size:clamp(3.2rem,8.4vw,8.2rem);text-transform:uppercase;white-space:nowrap}
+.indalo-fig{margin:0;display:grid;grid-template-columns:148px 1fr;gap:18px;align-items:end}
+.indalo{width:148px;height:auto;display:block}
+.indalo-fig figcaption{padding-bottom:4px}
+.indalo-fig figcaption b{display:block;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.indalo-fig figcaption span{font-family:var(--serif);font-style:italic;font-size:1.18rem;line-height:1.35;display:block}
+h1 .name .per{color:var(--accent)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,72px);align-items:end;margin-top:clamp(20px,4vh,44px)}
+.lede{font-family:var(--serif);font-size:clamp(1.45rem,3vw,2.15rem);line-height:1.25;font-weight:500;margin:0;max-width:24em}
+.lede em{color:var(--accent)}
+.hero-side{border-top:2px solid var(--line);padding-top:16px}
+.hero-side p{margin:0 0 18px;line-height:1.65;color:var(--ink2);font-size:.98rem}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);
+  text-decoration:none;font-weight:600;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:14px 22px;min-height:48px}
+.cta:hover{background:var(--accent)}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+.cta.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.years{display:flex;gap:0;margin-top:clamp(28px,5vh,52px);border-top:1px solid var(--line)}
+.years div{flex:1;padding:16px 18px 4px 0}
+.years div+div{border-left:1px solid var(--soft);padding-left:18px}
+.years b{font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.6rem);font-weight:600;display:block;line-height:1}
+.years span{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+
+/* ---------- sections ---------- */
+section{padding:clamp(56px,9vh,110px) 0}
+.sec-head{display:flex;align-items:baseline;gap:20px;border-bottom:2px solid var(--line);padding-bottom:18px;margin-bottom:clamp(28px,5vh,52px)}
+.sec-head .no{font-family:var(--serif);font-style:italic;font-size:1.4rem;color:var(--accent)}
+.sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1;margin:0;text-transform:uppercase;letter-spacing:.01em}
+.sec-head .tag{margin-left:auto;text-align:right;font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);max-width:16em;line-height:1.7}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}
+.big{font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2rem);line-height:1.35;font-weight:500;margin:0}
+.big em{color:var(--accent)}
+.body p{line-height:1.8;color:var(--ink2);margin:0 0 1.1em;font-size:1rem}
+.body p strong{color:var(--ink)}
+.pull{font-family:var(--hand);font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;color:var(--accent);
+  transform:rotate(-1.5deg);margin:28px 0 0}
+
+/* ---------- catálogo ---------- */
+#catalogo{background:var(--paper2);border-block:1px solid var(--line)}
+.disc{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--paper)}
+.disc button{appearance:none;background:transparent;border:0;border-right:1px solid var(--line);
+  font-family:var(--sans);text-align:left;padding:22px 20px 26px;cursor:pointer;color:var(--ink);min-height:44px}
+.disc button:last-child{border-right:0}
+.disc button .n{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:1.05rem;display:block;margin-bottom:26px}
+.disc button .t{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:600;line-height:1.1;display:block}
+.disc button .s{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);display:block;margin-top:10px}
+.disc button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.disc button[aria-selected="true"] .s{color:var(--soft)}
+.disc-panel{border:1px solid var(--line);border-top:0;background:var(--paper);padding:clamp(24px,4vw,44px);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,56px);align-items:center}
+.disc-panel h3{font-family:var(--serif);font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:500;margin:0 0 12px;line-height:1.1}
+.disc-panel p{line-height:1.75;color:var(--ink2);margin:0}
+.estado{border:1px dashed var(--gold);padding:20px 22px}
+.estado b{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.estado span{font-family:var(--serif);font-size:1.25rem;line-height:1.35;display:block}
+
+/* ---------- manuscritos ---------- */
+#manuscritos{background:var(--ink);color:var(--paper);padding:0}
+#manuscritos .sec-head{border-color:var(--paper)}
+#manuscritos .sec-head .tag{color:var(--soft)}
+.ms-head{padding:clamp(56px,9vh,100px) 0 0}
+.sheet{background:var(--paper);color:var(--ink);margin:0 auto;max-width:880px;
+  padding:clamp(26px,5vw,54px);position:relative;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.sheet::before{content:"";position:absolute;inset:10px;border:1px solid var(--soft);pointer-events:none}
+.sheet .folio{display:flex;justify-content:space-between;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+#inkSvg{width:100%;height:auto;display:block}
+.ms-foot{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;
+  padding:clamp(28px,5vh,48px) 0 clamp(56px,9vh,100px)}
+.ms-foot p{margin:0;line-height:1.75;color:var(--soft);max-width:44em}
+.ms-foot p strong{color:var(--paper)}
+.replay{appearance:none;background:transparent;border:1px solid var(--paper);color:var(--paper);
+  font-family:var(--sans);font-weight:600;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:14px 22px;min-height:48px;cursor:pointer;white-space:nowrap}
+.replay:hover{background:var(--paper);color:var(--ink)}
+
+/* ---------- retrospectiva ---------- */
+.retro{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,72px);align-items:start}
+.poster{border:2px solid var(--line);padding:clamp(24px,4vw,44px);background:var(--paper);position:relative}
+.poster .k{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.poster .big-year{font-family:var(--serif);font-size:clamp(5rem,12vw,9rem);line-height:.95;font-weight:600;margin:10px 0}
+.poster .who{font-family:var(--serif);font-style:italic;font-size:1.5rem}
+.poster hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.poster p{margin:0;line-height:1.7;color:var(--ink2)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:paso}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--soft)}
+.steps li:first-child{padding-top:4px}
+.steps .num{font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--accent);line-height:1.1}
+.steps h3{margin:0 0 6px;font-family:var(--serif);font-size:1.45rem;font-weight:600}
+.steps p{margin:0;line-height:1.7;color:var(--ink2)}
+
+/* ---------- divulgación / crecimiento ---------- */
+#divulgacion{background:var(--paper2);border-top:1px solid var(--line)}
+.channel{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,72px);align-items:center}
+.handle{font-family:var(--serif);font-size:clamp(2rem,5vw,3.6rem);font-weight:600;line-height:1.05;margin:0 0 16px;word-break:break-word}
+.handle span{color:var(--accent)}
+.growth{margin-top:clamp(44px,7vh,72px);border-top:2px solid var(--line);padding-top:28px}
+.growth h3{font-family:var(--serif);font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:500;margin:0 0 8px}
+.growth>p{color:var(--ink2);line-height:1.75;max-width:46em;margin:0 0 28px}
+.blocks{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.blocks div{background:var(--paper);padding:22px 20px 26px}
+.blocks .b{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:30px}
+.blocks h4{font-family:var(--serif);font-size:1.4rem;font-weight:600;margin:0 0 8px;line-height:1.15}
+.blocks p{margin:0;font-size:.9rem;line-height:1.65;color:var(--ink2)}
+.blocks .now{background:var(--ink);color:var(--paper)}
+.blocks .now p{color:var(--soft)}
+
+/* ---------- idioma / registro digital ---------- */
+.lang{appearance:none;background:transparent;border:1px solid var(--line);color:var(--ink2);
+  font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:8px 10px;min-height:36px;cursor:not-allowed;display:inline-flex;align-items:center;gap:7px}
+.lang small{font-size:.58rem;letter-spacing:.1em;color:var(--accent);font-weight:700}
+#registro{border-top:1px solid var(--line)}
+.registro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,72px);align-items:start}
+.collectible{border:2px solid var(--line);background:var(--ink);color:var(--paper);padding:clamp(22px,4vw,38px);position:relative}
+.collectible::after{content:"";position:absolute;inset:10px;border:1px solid #4a4234;pointer-events:none}
+.collectible .sample{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);position:relative;z-index:1}
+.collectible .piece{background:var(--paper);margin:26px 0 22px;padding:30px 20px 24px;text-align:center;position:relative;z-index:1}
+.collectible .piece svg{width:104px;height:auto}
+.collectible .piece b{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:600;color:var(--ink);margin-top:14px}
+.collectible .piece span{font-family:var(--serif);font-style:italic;color:var(--ink2);font-size:1.05rem}
+.spec{position:relative;z-index:1;margin:0}
+.spec div{display:grid;grid-template-columns:128px 1fr;gap:16px;padding:11px 0;border-top:1px solid #3a332a}
+.spec dt{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.spec dd{margin:0;line-height:1.55;font-size:.94rem}
+.spec dd code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;color:var(--gold)}
+.registro-copy .big{margin-bottom:22px}
+.registro-copy>p{line-height:1.8;color:var(--ink2);margin:0 0 1.1em}
+.registro-copy>p strong{color:var(--ink)}
+.verify{border:1px dashed var(--gold);padding:20px 22px;margin-top:26px;background:var(--paper2)}
+.verify b{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.verify span{font-family:var(--serif);font-size:1.22rem;line-height:1.4;display:block}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:var(--paper);padding:clamp(48px,8vh,80px) 0 36px}
+.foot-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,72px);align-items:end}
+footer .fname{font-family:var(--serif);font-size:clamp(2.2rem,6vw,4rem);text-transform:uppercase;line-height:1;margin:0 0 14px}
+footer p{color:var(--soft);line-height:1.75;margin:0;max-width:38em}
+.mail{display:inline-block;font-family:var(--serif);font-size:clamp(1.3rem,3vw,1.9rem);font-style:italic;
+  color:var(--paper);text-decoration:none;border-bottom:1px solid var(--accent);padding:8px 0;min-height:44px}
+.mail:hover{color:var(--gold)}
+.foot-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;
+  border-top:1px solid #3a332a;padding-top:20px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+
+.reveal{opacity:1}
+
+@media (max-width:1100px){
+  .hero-top{grid-template-columns:minmax(0,1fr) 300px}
+  .indalo-fig{grid-template-columns:120px 1fr}
+  .indalo{width:120px}
+}
+@media (max-width:860px){
+  .hero-grid,.cols,.disc-panel,.retro,.channel,.foot-grid,.registro-grid{grid-template-columns:1fr}
+  .disc{grid-template-columns:1fr 1fr}
+  .disc button:nth-child(2){border-right:0}
+  .disc button:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .blocks{grid-template-columns:1fr 1fr}
+  .sec-head{flex-wrap:wrap}
+  .sec-head .tag{margin-left:0;text-align:left}
+  .ms-foot{grid-template-columns:1fr}
+  nav .wrap{flex-direction:column;align-items:flex-start;gap:2px;padding-top:10px;padding-bottom:8px}
+  .navlinks{justify-content:flex-start;margin-left:-8px}
+  .navlinks a{padding:8px;font-size:.7rem;min-height:36px}
+  .brand{font-size:1.05rem}
+  .hero-top{grid-template-columns:1fr}
+  .indalo-fig{grid-template-columns:96px 1fr;max-width:440px;margin-top:24px}
+  .indalo{width:96px}
+  .cta.ghost{margin-left:0;margin-top:10px}
+}
+@media (max-width:520px){
+  .spec div{grid-template-columns:96px 1fr;gap:12px}
+  .blocks{grid-template-columns:1fr}
+  .years{flex-wrap:wrap}
+  .years div{flex:1 1 40%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
 </head>
 <body>
-  <main>
-    <div class="eyebrow">Archivo y Legado</div>
-    <h1>Mar Perceval</h1>
-    <p>Sitio web en preparación. Próximamente disponible.</p>
-    <a href="mailto:contacto@marperceval.com">contacto@marperceval.com</a>
-  </main>
+
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Perceval <em>indalianismo</em></a>
+    <div class="navlinks">
+      <a href="#historia">Historia</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#manuscritos">Manuscritos</a>
+      <a href="#retrospectiva">Retrospectiva</a>
+      <a href="#registro">Registro</a>
+      <a href="#divulgacion">Divulgación</a>
+      <button class="lang" type="button" disabled aria-disabled="true" title="Versión en inglés: segunda entrega">EN <small>2ª entrega</small></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="meta">
+      <span>Origen: Almería <span class="dot">·</span> Proyección universal</span>
+      <span>Fundador del indalianismo</span>
+      <span>1915 — 1985</span>
+    </div>
+    <div class="hero-top">
+      <h1><span class="de">Jesús de</span><span class="name"><span class="per">Per</span>ceval</span></h1>
+      <figure class="indalo-fig">
+        <!-- El Indalo exacto facilitado por la familia (el de abajo del archivo), sin redibujar -->
+        <svg class="indalo" viewBox="49.6 70.8 93.6 113.5" role="img" aria-label="El Indalo">
+          <path d="M96.378 156.337l28.136 27.915 16.523-.007-38.734-38.753v-28.067l40.855.046c0-25.754-20.877-46.632-46.632-46.632h-.297c-25.754 0-46.632 20.877-46.632 46.632l40.856-.046v28.067l-38.734 38.753 16.524.007 28.135-27.915zm.148-65.765h-.297a9.595 9.595 0 0 0-9.595 9.595c0 3.431 1.801 6.544 4.509 8.239l-30.927.125c4.062-16.206 18.548-28.366 36.013-28.366h.297c17.466 0 31.95 12.161 36.013 28.366l-30.928-.125c2.709-1.695 4.51-4.809 4.51-8.239a9.595 9.595 0 0 0-9.595-9.595z"/>
+        </svg>
+        <figcaption>
+          <b>El Indalo · según Javier</b>
+          <span>Perceval no quiso firmarlo porque quería que fuese de la gente, no de él.</span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="hero-grid">
+      <p class="lede">Una obra nacida en Almería y pensada para el mundo, que sigue escribiéndose: <em>historia, catálogo y manuscritos</em> de un movimiento con nombre propio.</p>
+      <div class="hero-side">
+        <p>Esta es la primera entrega de marperceval.com: una casa digital para el legado de Jesús de Perceval, con raíz en su tierra y horizonte abierto, que crece bloque a bloque, siempre acabada en cada paso, hasta reunir la obra completa.</p>
+        <a class="cta" href="#retrospectiva">Ver la primera entrega ↓</a>
+        <a class="cta ghost" href="#catalogo">Explorar el catálogo</a>
+      </div>
+    </div>
+    <div class="years">
+      <div><b>1915</b><span>Nace en Almería</span></div>
+      <div><b>1985</b><span>Muere el artista</span></div>
+      <div><b>2010</b><span>Retrospectiva Unicaja · CAMA</span></div>
+      <div><b>Hoy</b><span>El archivo se abre al mundo</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HISTORIA -->
+<section id="historia">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="no">01</span><h2>Historia</h2>
+      <span class="tag">El hombre y el movimiento</span></div>
+    <div class="cols">
+      <div class="reveal">
+        <p class="big">Jesús de Perceval (1915–1985) fundó el <em>indalianismo</em> desde Almería: una manera de mirar el mundo desde un signo antiguo. El origen es raíz, no frontera.</p>
+        <p class="pull">Nació en Almería. No se queda en Almería.</p>
+      </div>
+      <div class="body reveal">
+        <p>Hay artistas que pintan un lugar y artistas que le dan un nombre a su forma de verlo. Perceval hizo lo segundo: reunió en torno al indalianismo una identidad visual y espiritual con raíz en su tierra —su luz, su mar, su memoria profunda— y vocación de hablarle a cualquiera, en cualquier lugar.</p>
+        <p>Su legado no es solo obra terminada. Es también <strong>archivo, manuscritos y memoria familiar</strong>: materiales que durante décadas han esperado el momento de ordenarse y mostrarse con el cuidado que merecen.</p>
+        <p>Este sitio nace para eso, y para que esta vez el legado viaje: no como una placa conmemorativa local, sino como una <strong>casa abierta en construcción permanente</strong>, donde cada bloque que se publica queda acabado y cada bloque siguiente ya se anuncia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section id="catalogo">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="no">02</span><h2>Catálogo</h2>
+      <span class="tag">La obra, ordenada por disciplinas</span></div>
+    <div class="disc reveal" role="tablist" aria-label="Disciplinas del catálogo">
+      <button role="tab" aria-selected="true" data-d="pintura"><span class="n">i.</span><span class="t">Pintura</span><span class="s">Bloque en preparación</span></button>
+      <button role="tab" aria-selected="false" data-d="dibujo"><span class="n">ii.</span><span class="t">Dibujo y papel</span><span class="s">Bloque en preparación</span></button>
+      <button role="tab" aria-selected="false" data-d="escultura"><span class="n">iii.</span><span class="t">Escultura</span><span class="s">Bloque en preparación</span></button>
+      <button role="tab" aria-selected="false" data-d="archivo"><span class="n">iv.</span><span class="t">Archivo y manuscritos</span><span class="s">Ver sección 03</span></button>
+    </div>
+    <div class="disc-panel reveal" id="discPanel" aria-live="polite">
+      <div>
+        <h3 id="discTitle">Pintura</h3>
+        <p id="discText">El corazón del catálogo. Cada obra se incorporará con su ficha completa —imagen, técnica, medidas y procedencia— a medida que el archivo familiar se digitaliza y se verifica pieza a pieza.</p>
+      </div>
+      <div class="estado"><b>Estado del bloque</b><span id="discState">Estructura lista. Las primeras fichas llegan con el bloque de la retrospectiva 2010.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MANUSCRITOS -->
+<section id="manuscritos">
+  <div class="wrap ms-head">
+    <div class="sec-head reveal"><span class="no">03</span><h2>Manuscritos</h2>
+      <span class="tag">La mano que escribe</span></div>
+  </div>
+  <div class="wrap">
+    <figure class="sheet reveal" style="margin-top:0;margin-bottom:0">
+      <div class="folio"><span>Manuscritos · Jesús de Perceval</span><span>Folio de apertura</span></div>
+      <svg id="inkSvg" viewBox="0 0 760 340" role="img" aria-label="Animación de un trazo manuscrito que escribe el nombre de Perceval sobre el papel">
+        <!-- renglones -->
+        <g stroke="#d8cfba" stroke-width="1">
+          <line x1="30" y1="120" x2="730" y2="120"/><line x1="30" y1="205" x2="730" y2="205"/><line x1="30" y1="290" x2="730" y2="290"/>
+        </g>
+        <!-- trazo manuscrito: firma / nombre en cursiva continua -->
+        <path id="inkPath" fill="none" stroke="#17130d" stroke-width="3.4" stroke-linecap="round"
+          d="M70 118 C60 70 96 44 118 62 C140 80 118 118 84 122 C112 116 150 104 168 92
+             C150 116 146 128 158 126 C176 122 190 96 206 96 C220 96 214 120 200 124
+             C222 120 238 98 254 100 C268 102 260 124 246 126 C268 122 282 94 300 96
+             C316 98 308 122 294 125 C318 120 330 100 348 100 C362 100 356 124 342 126
+             C366 120 384 92 402 94 C418 96 412 122 396 126 C420 118 436 98 452 100
+             C466 102 458 126 444 127 C470 120 488 90 506 92 C522 94 514 124 498 127
+             C524 118 540 100 556 102 C570 104 562 128 548 128 C574 122 596 96 614 98
+             C632 100 624 128 606 130 C640 124 676 108 706 96"/>
+        <path id="inkPath2" fill="none" stroke="#a63d1f" stroke-width="2.6" stroke-linecap="round"
+          d="M84 202 C150 188 240 210 330 196 C430 180 540 206 676 190"/>
+        <text x="70" y="272" font-family="Caveat,cursive" font-size="44" fill="#4a4234" id="inkText" opacity="1">indalianismo · de Almería al mundo</text>
+        <!-- pluma -->
+        <g id="pen" opacity="0">
+          <path d="M0 0 L14 -46 L26 -40 L8 6 Z" fill="#17130d"/>
+          <path d="M0 0 L10 -34" stroke="#f7f3ea" stroke-width="2"/>
+          <circle cx="0" cy="0" r="3" fill="#a63d1f"/>
+        </g>
+      </svg>
+      <figcaption class="folio" style="margin:8px 0 0"><span>Trazo de apertura</span><span>Los originales se irán mostrando folio a folio</span></figcaption>
+    </figure>
+    <div class="ms-foot">
+      <p><strong>Un solo movimiento, y calma debajo.</strong> Así se abrirá esta sección: la mano de Perceval escribiendo en la cabecera, y debajo, sin ruido, los manuscritos digitalizados folio a folio, con su transcripción y su contexto. El archivo escrito del indalianismo, por fin legible.</p>
+      <button class="replay" id="replay" type="button">↺ Ver el trazo otra vez</button>
+    </div>
+  </div>
+</section>
+
+<!-- RETROSPECTIVA -->
+<section id="retrospectiva">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="no">04</span><h2>Retrospectiva</h2>
+      <span class="tag">Unicaja · CAMA — bloque inicial</span></div>
+    <div class="retro">
+      <div class="poster reveal">
+        <span class="k">Primera entrega · Bloque inicial</span>
+        <div class="big-year">2010</div>
+        <div class="who">Retrospectiva Jesús de Perceval</div>
+        <hr>
+        <p>El catálogo de la retrospectiva Unicaja–CAMA de 2010 es el punto de partida de esta casa digital: el conjunto ya reunido y publicado que permite empezar con solidez, obra a obra, sin inventar nada.</p>
+      </div>
+      <ol class="steps reveal">
+        <li><span class="num">1</span><div><h3>Ordenar el catálogo</h3>
+          <p>Las piezas de la retrospectiva se ordenan por disciplinas y se convierten en las primeras fichas vivas del sitio.</p></div></li>
+        <li><span class="num">2</span><div><h3>Digitalizar con criterio</h3>
+          <p>Cada imagen se prepara para verse bien en pantalla y para perdurar: archivo cuidado hoy, patrimonio mañana.</p></div></li>
+        <li><span class="num">3</span><div><h3>Abrir el resto del archivo</h3>
+          <p>Desde ese núcleo sólido, la casa crece: más obra, los manuscritos, la historia completa del indalianismo.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+
+<!-- REGISTRO DIGITAL · MUESTRA -->
+<section id="registro">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="no">05</span><h2>Registro digital</h2>
+      <span class="tag">Muestra · IPFS / NFT, con medida</span></div>
+    <div class="registro-grid">
+      <article class="collectible reveal" aria-label="Pieza de ejemplo de objeto coleccionable registrado">
+        <div class="sample"><span>Muestra de registro</span><span>No a la venta</span></div>
+        <div class="piece">
+          <svg viewBox="49.6 70.8 93.6 113.5" role="img" aria-label="El Indalo, pieza de ejemplo">
+            <path d="M96.378 156.337l28.136 27.915 16.523-.007-38.734-38.753v-28.067l40.855.046c0-25.754-20.877-46.632-46.632-46.632h-.297c-25.754 0-46.632 20.877-46.632 46.632l40.856-.046v28.067l-38.734 38.753 16.524.007 28.135-27.915zm.148-65.765h-.297a9.595 9.595 0 0 0-9.595 9.595c0 3.431 1.801 6.544 4.509 8.239l-30.927.125c4.062-16.206 18.548-28.366 36.013-28.366h.297c17.466 0 31.95 12.161 36.013 28.366l-30.928-.125c2.709-1.695 4.51-4.809 4.51-8.239a9.595 9.595 0 0 0-9.595-9.595z"/>
+          </svg>
+          <b>El Indalo</b>
+          <span>el signo que quiso que fuese de la gente</span>
+        </div>
+        <dl class="spec">
+          <div><dt>Objeto</dt><dd>Pieza de ejemplo: así se presentaría una obra registrada como objeto coleccionable.</dd></div>
+          <div><dt>Registro IPFS</dt><dd><code>CID · pendiente de emisión</code><br>La huella del archivo, fijada fuera de esta web.</dd></div>
+          <div><dt>Verificación</dt><dd>Página propia de la pieza, enlazada por QR, con su procedencia.</dd></div>
+          <div><dt>Edición NFT</dt><dd>Solo si la familia lo decide, pieza a pieza. Nada se promete aquí.</dd></div>
+        </dl>
+      </article>
+      <div class="registro-copy reveal">
+        <p class="big">La información que ya manejamos, convertida en <em>objetos coleccionables</em> con procedencia verificable.</p>
+        <p>Cada pieza que entre en el catálogo puede llevar, además de su ficha, un <strong>registro permanente en IPFS</strong>: una huella única del archivo que no depende de ningún servidor concreto y que cualquiera puede comprobar.</p>
+        <p>Sobre ese registro, y solo cuando la familia lo apruebe pieza a pieza, puede emitirse una <strong>edición coleccionable (NFT)</strong>: el objeto digital atractivo, con su página de verificación y su historia, en lugar de un archivo suelto circulando sin nombre.</p>
+        <p>Esto que se ve aquí es <strong>una muestra medida</strong>: el formato, no una venta. Sin CID inventado, sin precios, sin promesas. Cuando haya una primera pieza real, ocupará este mismo marco.</p>
+        <div class="verify"><b>Cómo se verificaría</b>
+          <span>QR en la pieza → página de verificación → huella IPFS y procedencia, comprobables por cualquiera, desde cualquier lugar.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVULGACIÓN -->
+<section id="divulgacion">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="no">06</span><h2>Divulgación</h2>
+      <span class="tag">El legado, en movimiento</span></div>
+    <div class="channel reveal">
+      <div>
+        <p class="handle">youtube.com/<span>@JesusPerceval</span></p>
+        <p class="body" style="line-height:1.8;color:var(--ink2);margin:0 0 22px">El canal oficial del legado: vídeo para acercar la obra, los manuscritos y el indalianismo a cualquier lugar del mundo, sin pedirle a nadie que venga a buscarlo. El nombre ya está reservado y protegido; los primeros contenidos acompañarán a los próximos bloques de esta web.</p>
+        <a class="cta" href="https://www.youtube.com/@JesusPerceval" target="_blank" rel="noopener">Ir al canal ↗</a>
+      </div>
+      <div class="estado" style="background:var(--paper)"><b>Por qué importa</b>
+        <span>Un legado que no se cuenta, se apaga. Web, catálogo y canal hacen que Perceval vuelva a estar presente donde hoy vive la cultura: en todas partes.</span></div>
+    </div>
+
+    <div class="growth reveal">
+      <h3>Una casa que se expande, bloque a bloque</h3>
+      <p>Esta primera entrega ya es una web aparente y potente. Y es solo el principio: cada bloque nuevo se publica acabado, y el siguiente ya se ve venir. Así crece marperceval.com, mes a mes — o más rápido, si el apetito manda.</p>
+      <div class="blocks">
+        <div class="now"><span class="b">Bloque 01 · Ahora</span><h4>Primera entrega</h4><p>Historia, estructura del catálogo, manuscritos, la retrospectiva 2010 como núcleo y una muestra de registro digital.</p></div>
+        <div><span class="b">Bloque 02</span><h4>Fichas de obra · EN</h4><p>Las primeras piezas del catálogo con imagen y ficha completa, y la versión en inglés: el legado empieza a hablarle al mundo.</p></div>
+        <div><span class="b">Bloque 03</span><h4>Manuscritos</h4><p>Folios digitalizados con transcripción, abriendo el archivo escrito del indalianismo.</p></div>
+        <div><span class="b">Bloque 04</span><h4>Divulgación</h4><p>Vídeo y contenidos que llevan el legado más allá de Almería, sin perder raíz.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="fname">Jesús de Perceval</p>
+        <p>1915–1985 · Fundador del indalianismo · De Almería al mundo.<br>
+        VA Studio acompaña a la familia en la apertura digital de este legado.</p>
+      </div>
+      <div>
+        <p style="margin-bottom:10px;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase">Contacto</p>
+        <a class="mail" href="mailto:contacto@marperceval.com">contacto@marperceval.com</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>marperceval.com · Primera entrega</span>
+      <span>Historia — Catálogo — Manuscritos — Registro — Divulgación</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* Reveal on scroll */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+  },{threshold:.12}) : null;
+  document.querySelectorAll(".reveal").forEach(function(el){
+    if(io) io.observe(el); else el.classList.add("in");
+  });
+
+  /* Catálogo por disciplinas */
+  var data = {
+    pintura:{t:"Pintura",
+      x:"El corazón del catálogo. Cada obra se incorporará con su ficha completa —imagen, técnica, medidas y procedencia— a medida que el archivo familiar se digitaliza y se verifica pieza a pieza.",
+      s:"Estructura lista. Las primeras fichas llegan con el bloque de la retrospectiva 2010."},
+    dibujo:{t:"Dibujo y obra sobre papel",
+      x:"El trazo más íntimo de Perceval: estudios, apuntes y obra sobre papel que muestran la mano antes que el cuadro. Se mostrarán con el mismo rigor de ficha que la pintura.",
+      s:"Estructura lista. Digitalización por bloques, sin publicar nada sin verificar."},
+    escultura:{t:"Escultura",
+      x:"La obra en volumen, fotografiada desde varios ángulos para que pueda recorrerse en pantalla casi como en la sala. Cada pieza, con su ficha y su historia.",
+      s:"Estructura lista. Sesión fotográfica prevista en un bloque próximo."},
+    archivo:{t:"Archivo y manuscritos",
+      x:"Cartas, notas y manuscritos: la voz escrita del indalianismo. Esta disciplina enlaza con la sección 03, donde los folios se irán abriendo uno a uno.",
+      s:"Cabecera y trazo de apertura ya visibles en la sección Manuscritos."}
+  };
+  var tabs = document.querySelectorAll(".disc button");
+  tabs.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      tabs.forEach(function(b){ b.setAttribute("aria-selected","false"); });
+      btn.setAttribute("aria-selected","true");
+      var d = data[btn.getAttribute("data-d")];
+      if(!d) return;
+      document.getElementById("discTitle").textContent = d.t;
+      document.getElementById("discText").textContent = d.x;
+      document.getElementById("discState").textContent = d.s;
+    });
+  });
+
+  /* Trazo manuscrito: la pluma escribe una vez y queda la calma */
+  var path = document.getElementById("inkPath"),
+      path2 = document.getElementById("inkPath2"),
+      pen = document.getElementById("pen"),
+      txt = document.getElementById("inkText"),
+      reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      raf = null;
+
+  function prep(p){
+    var L = p.getTotalLength();
+    p.style.strokeDasharray = L;
+    p.style.strokeDashoffset = L;
+    return L;
+  }
+  function finish(){
+    [path,path2].forEach(function(p){ p.style.strokeDashoffset = 0; });
+    pen.setAttribute("opacity","0");
+    txt.setAttribute("opacity","1");
+  }
+  function write(){
+    if(raf) cancelAnimationFrame(raf);
+    if(reduced){ finish(); return; }
+    var L1 = prep(path), L2 = prep(path2);
+    txt.setAttribute("opacity","0");
+    pen.setAttribute("opacity","1");
+    var t0 = null, D1 = 3400, D2 = 1100;
+    function frame(ts){
+      if(!t0) t0 = ts;
+      var t = ts - t0;
+      if(t <= D1){
+        var k = t / D1, e = k<.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
+        path.style.strokeDashoffset = L1 * (1-e);
+        var pt = path.getPointAtLength(L1*e);
+        pen.setAttribute("transform","translate("+pt.x+","+pt.y+") rotate(-8)");
+        raf = requestAnimationFrame(frame);
+      } else if(t <= D1 + D2){
+        path.style.strokeDashoffset = 0;
+        var k2 = (t-D1)/D2;
+        path2.style.strokeDashoffset = L2 * (1-k2);
+        var pt2 = path2.getPointAtLength(L2*k2);
+        pen.setAttribute("transform","translate("+pt2.x+","+pt2.y+") rotate(-8)");
+        raf = requestAnimationFrame(frame);
+      } else {
+        finish();
+        txt.style.transition = "opacity .8s ease";
+      }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  /* Escribe cuando la hoja entra en pantalla; luego, calma */
+  var sheet = document.querySelector(".sheet"), played = false;
+  if("IntersectionObserver" in window && !reduced){
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting && !played){ played = true; write(); io2.disconnect(); }
+      });
+    },{threshold:.35});
+    io2.observe(sheet);
+  } else {
+    finish();
+  }
+  document.getElementById("replay").addEventListener("click", write);
+})();
+</script>
 </body>
 </html>
